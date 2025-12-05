@@ -10,13 +10,16 @@ import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { env } from '../config/env';
 
 const s3 = new S3Client({
-  region: env.aws.region,
-  credentials: env.aws.accessKeyId && env.aws.secretAccessKey
-    ? {
-        accessKeyId: env.aws.accessKeyId,
-        secretAccessKey: env.aws.secretAccessKey,
-      }
-    : undefined,
+  region: env.aws.region || 'auto',
+  endpoint: env.aws.endpoint || undefined,
+  forcePathStyle: Boolean(env.aws.endpoint),
+  credentials:
+    env.aws.accessKeyId && env.aws.secretAccessKey
+      ? {
+          accessKeyId: env.aws.accessKeyId,
+          secretAccessKey: env.aws.secretAccessKey,
+        }
+      : undefined,
 });
 
 const sanitizeFileName = (name: string) => name.replace(/[^a-zA-Z0-9.-]/g, '_');
