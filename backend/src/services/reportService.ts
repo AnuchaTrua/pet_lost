@@ -112,6 +112,7 @@ const mapRowToReport = (row: ReportRow, photos: Map<number, PetPhoto[]>): PetRep
   photos: photos.get(row.pet_id) ?? [],
 });
 
+// FIlter search
 const buildFilters = (filters: ReportFilters) => {
   const where: string[] = [];
   const values: (string | number)[] = [];
@@ -154,6 +155,7 @@ const buildFilters = (filters: ReportFilters) => {
   return { where: where.length ? `WHERE ${where.join(' AND ')}` : '', values };
 };
 
+// get all pet photo by URL
 const fetchPhotosByPetIds = async (petIds: number[]): Promise<Map<number, PetPhoto[]>> => {
   const photos = new Map<number, PetPhoto[]>();
   if (!petIds.length) return photos;
@@ -187,6 +189,8 @@ const fetchPhotosByPetIds = async (petIds: number[]): Promise<Map<number, PetPho
   return photos;
 };
 
+
+// get all list 3 column
 const fetchReportsWithPhotos = async (filters: ReportFilters & { id?: number }): Promise<PetReport[]> => {
   const { where, values } = buildFilters(filters);
   const idClause = filters.id ? `${where ? `${where} AND` : 'WHERE'} lr.id = ?` : where;

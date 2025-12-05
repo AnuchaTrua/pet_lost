@@ -9,9 +9,11 @@ import authRoutes from './routes/authRoutes';
 
 const app = express();
 
+const clientOrigin = env.clientUrl.replace(/\/+$/, '');
+
 app.use(
   cors({
-    origin: env.clientUrl,
+    origin: clientOrigin,
   }),
 );
 app.use(express.json());
